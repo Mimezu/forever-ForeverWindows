@@ -308,6 +308,10 @@ guild:Show(); near(guild.scale,.9); near(guild.left*guild.scale,.25*UIParent.wid
 guild:Hide(); tick(2)
 map.maximized=true; tick(2); assert(#overlays()==2)
 map.maximized=false; tick(2); assert(#overlays()==3)
+-- 1.6.7: Floating Map's card is not the map window: no grip, nothing saved
+FloatingMapAPI={ OwnsWindow=function() return true end }
+tick(2); assert(#overlays()==2,'no grip on the floating card')
+FloatingMapAPI=nil; tick(2); assert(#overlays()==3,'grip back on the map with quests')
 for _,f in ipairs({character,bags,map}) do
     f:Hide(); f.left=0
 end

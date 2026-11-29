@@ -1,4 +1,4 @@
-# Forever Windows - 1.6.6
+# Forever Windows - 1.6.7
 
 Supported Blizzard windows are enabled by default. Left-drag their title bars to move; Ctrl + mouse wheel scales by 5%, from 50% to 200%. Account-wide positions and sizes persist across reloads.
 
@@ -96,3 +96,5 @@ Version 1.6.4: grips are back on bags in the gamepad UI. Every grip is marked wi
 Version 1.6.5: less garbage while the dressing room is open.
 
 Version 1.6.6: no error hovering an Open button that can open its window.
+
+Version 1.6.7: the world map is left alone while Floating Map shows it as a card (no grip, nothing saved), as when it is full screen.

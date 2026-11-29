@@ -1,6 +1,6 @@
 local addonName, ns = ...
 ns = ns or {}
-local VERSION = "1.6.6"
+local VERSION = "1.6.7"
 ns.VERSION = VERSION
 local states, ready, mode = {}, false, nil
 local elapsedTotal, nextUpdate = 0, 0
@@ -196,11 +196,21 @@ local function WatchGamepadErrors()
     end, "ForeverWindows.GamepadErrors")
 end
 
+-- The world map is ours only as Blizzard's window: not full screen, and not
+-- while Floating Map shows it as its own card (it places and sizes that
+-- itself; a layout saved from the card would move the map with quests).
+local function FloatingMap()
+    local api = _G.FloatingMapAPI
+    if type(api) ~= "table" or type(api.OwnsWindow) ~= "function" then return false end
+    local ok, on = pcall(api.OwnsWindow)
+    return ok and on and true or false
+end
+
 local function Available(state)
     local f = state.frame
     -- Cheap visibility first: most tracked windows are closed on any tick.
     return mode and not InCombatLockdown() and not GamepadPaused() and Accessible(f) and f:IsVisible()
-        and Editable(f) and not (f == WorldMapFrame and f.IsMaximized and f:IsMaximized())
+        and Editable(f) and not (f == WorldMapFrame and ((f.IsMaximized and f:IsMaximized()) or FloatingMap()))
 end
 
 local function Geometry(frame)
