@@ -1,4 +1,4 @@
-# Forever Windows - 1.6.5
+# Forever Windows - 1.6.6
 
 Supported Blizzard windows are enabled by default. Left-drag their title bars to move; Ctrl + mouse wheel scales by 5%, from 50% to 200%. Account-wide positions and sizes persist across reloads.
 
@@ -94,3 +94,5 @@ Version 1.6.3: no title grip on bags in the gamepad UI. Blizzard's d-pad navigat
 Version 1.6.4: grips are back on bags in the gamepad UI. Every grip is marked with SmartNavigation_MarkFrameIgnored (Blizzard's call for addons; out of combat it runs securely), so it is never a gamepad cursor stop and no longer adds a column to the bag's d-pad grid.
 
 Version 1.6.5: less garbage while the dressing room is open.
+
+Version 1.6.6: no error hovering an Open button that can open its window.

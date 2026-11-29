@@ -257,8 +257,10 @@ local function Create()
     end
     local function Tip(owner, text)
         owner:SetScript("OnEnter", function(self)
-            local value = type(text) == "function" and text(self) or text
-            if not value or not GameTooltip then return end
+            -- (a function that returns nothing means no tooltip, not the function itself)
+            local value = text
+            if type(text) == "function" then value = text(self) end
+            if type(value) ~= "string" or not GameTooltip then return end
             GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
             GameTooltip:SetText(value, 1, 1, 1, 1, true)
             GameTooltip:Show()
